@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQUANIMITY // Emotional Mastery & Crisis Operating System</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#151f32',
+                            900: '#0f172a',
+                            950: '#080d1a',
+                        },
+                        indigo: {
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        rose: {
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'Menlo', 'Monaco', 'Courier New', 'monospace'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Custom UI polish */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #080d1a; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .glow-crimson {
+            box-shadow: 0 0 35px -5px rgba(244, 63, 94, 0.3);
+        }
+        .glow-indigo {
+            box-shadow: 0 0 35px -5px rgba(99, 102, 241, 0.25);
+        }
+        .pulse-soft {
+            animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(0.98); }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- TOP SYSTEM STATUS BAR -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-indigo-600 to-rose-500 flex items-center justify-center text-white shadow-lg">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-bold tracking-wider text-base uppercase bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-300 to-rose-400">EQUANIMITY OS</span>
+                    <span class="hidden sm:inline-block text-xs text-slate-400 font-mono ml-2 border border-slate-700 px-2 py-0.5 rounded">v3.5 // PSYCH-TACTICAL ENGINE</span>
+                </div>
+            </div>
+
+            <!-- Global Action Bar -->
+            <div class="flex items-center space-x-3">
+                <button onclick="switchTab('sos')" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs uppercase tracking-wider flex items-center space-x-2 transition-all duration-200 shadow-lg shadow-rose-900/40 animate-pulse">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>S.O.S. Hijack Mode</span>
+                </button>
+                <button onclick="exportFullSession()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-mono transition flex items-center space-x-1.5" title="Export Session Data">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden md:inline">Export Log</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="bg-slate-900 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-1 overflow-x-auto py-2.5 no-scrollbar" id="nav-container">
+                <button onclick="switchTab('sos')" id="tab-sos" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium uppercase tracking-wider transition-all flex items-center space-x-2 text-rose-400 hover:bg-slate-800">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                    <span>1. S.O.S. Triage</span>
+                </button>
+                <button onclick="switchTab('somatic')" id="tab-somatic" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium uppercase tracking-wider transition-all flex items-center space-x-2 text-slate-400 hover:bg-slate-800">
+                    <i class="fa-solid fa-lungs"></i>
+                    <span>2. Somatosensory Pacer</span>
+                </button>
+                <button onclick="switchTab('granularity')" id="tab-granularity" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium uppercase tracking-wider transition-all flex items-center space-x-2 text-slate-400 hover:bg-slate-800">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>3. Granularity & Needs</span>
+                </button>
+                <button onclick="switchTab('cognitive')" id="tab-cognitive" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium uppercase tracking-wider transition-all flex items-center space-x-2 text-slate-400 hover:bg-slate-800">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>4. Cognitive Reframe</span>
+                </button>
+                <button onclick="switchTab('scripting')" id="tab-scripting" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium uppercase tracking-wider transition-all flex items-center space-x-2 text-slate-400 hover:bg-slate-800">
+                    <i class="fa-solid fa-comment-nodes"></i>
+                    <span>5. Tactical Scripting</span>
+                </button>
+                <button onclick="switchTab('simulator')" id="tab-simulator" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium uppercase tracking-wider transition-all flex items-center space-x-2 text-slate-400 hover:bg-slate-800">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>6. Scenario Simulator</span>
+                </button>
+                <button onclick="switchTab('log')" id="tab-log" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium uppercase tracking-wider transition-all flex items-center space-x-2 text-slate-400 hover:bg-slate-800">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>7. Mastery Journal</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN INTERACTIVE CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- ==================== TAB 1: S.O.S. CRISIS TRIAGE ==================== -->
+        <section id="pane-sos" class="tab-pane space-y-6">
+            <div class="glass-panel rounded-2xl p-6 md:p-8 border-rose-900/50 glow-crimson">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-rose-900/40 pb-5">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-rose-950 border border-rose-800 text-rose-300 text-xs font-mono mb-2">
+                            <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                            <span>CRITICAL ACUTE DE-ESCALATION</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">The 90-Second Bio-Chemical Reset</h2>
+                        <p class="text-slate-300 text-sm mt-1 max-w-2xl">
+                            Neurochemistry proves that emotional surges (adrenaline/cortisol) wash through the bloodstream in ~90 seconds unless sustained by internal narratives. Follow this immediate neuro-biological protocol.
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="text-center bg-slate-900/90 border border-slate-700 px-4 py-2.5 rounded-xl">
+                            <span class="text-xs text-slate-400 font-mono uppercase block">Time Remaining</span>
+                            <span id="sos-timer-display" class="text-2xl font-mono font-bold text-rose-400">01:30</span>
+                        </div>
+                        <button id="sos-start-btn" onclick="startSOSTimer()" class="h-full px-5 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white font-bold text-sm uppercase tracking-wide transition shadow-lg">
+                            Initiate Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3-Step SOS Action Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+                    <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-8 h-8 rounded-lg bg-rose-950 border border-rose-800 text-rose-400 flex items-center justify-center font-bold text-sm">1</div>
+                            <h3 class="font-bold text-slate-100 text-sm">Cyclic Sighing (Huberman/Porges)</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                            Take <strong>two rapid inhales through your nose</strong> (first deep, second short top-off), then <strong>one long, slow exhale through your mouth</strong>. Repeat 3 times immediately to force-collapse carbon dioxide and lower heart rate.
+                        </p>
+                        <button onclick="triggerHapticPacer(3)" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono rounded-lg border border-slate-700 transition">
+                            Run 3 Cycles With Me
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-950 border border-amber-800 text-amber-400 flex items-center justify-center font-bold text-sm">2</div>
+                            <h3 class="font-bold text-slate-100 text-sm">Diver's Reflex & Temperature</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                            Splash ice water on eyes and cheeks, or grip an ice cube / cold surface tightly. This activates the mammalian dive reflex, forcing blood flow back to the prefrontal cortex within seconds.
+                        </p>
+                        <div class="text-xs font-mono text-amber-300 bg-amber-950/40 p-2.5 rounded border border-amber-900/50">
+                            Action: Drop shoulders 2 inches. Release tongue from roof of mouth.
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-950 border border-emerald-800 text-emerald-400 flex items-center justify-center font-bold text-sm">3</div>
+                            <h3 class="font-bold text-slate-100 text-sm">5-4-3-2-1 Sensory Grounding</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-2">Engage external sensory processors:</p>
+                        <ul class="text-xs text-slate-400 space-y-1 font-mono">
+                            <li>• 5 things you can <span class="text-emerald-400">SEE</span> right now</li>
+                            <li>• 4 textures you can <span class="text-emerald-400">TOUCH</span></li>
+                            <li>• 3 distinct <span class="text-emerald-400">SOUNDS</span></li>
+                            <li>• 2 things you can <span class="text-emerald-400">SMELL</span></li>
+                            <li>• 1 truth: <span class="text-emerald-400">"I am physically safe in this room."</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Emergency Tactical Script -->
+                <div class="mt-6 p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-microphone-slash text-rose-400 text-xl"></i>
+                        <div class="text-xs">
+                            <span class="text-slate-400 block font-medium">Under intense pressure to reply immediately? Speak this exact sentence:</span>
+                            <span class="text-slate-200 font-mono font-semibold text-sm">"I want to give this the objective focus it deserves. I am stepping away for 10 minutes and will respond then."</span>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard('I want to give this the objective focus it deserves. I am stepping away for 10 minutes and will respond then.')" class="whitespace-nowrap px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono rounded border border-slate-700 transition">
+                        Copy Phrase
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: SOMATOSENSORY PACER ==================== -->
+        <section id="pane-somatic" class="tab-pane hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Pacer Visualizer -->
+                <div class="lg:col-span-7 glass-panel rounded-2xl p-6 flex flex-col items-center justify-center relative min-h-[440px]">
+                    <div class="absolute top-4 left-4 flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        <span class="text-xs font-mono text-slate-400 uppercase tracking-wider" id="pacer-pattern-name">Box Breathing (4-4-4-4)</span>
+                    </div>
+
+                    <!-- Canvas breathing pacer -->
+                    <div class="relative flex items-center justify-center my-6">
+                        <canvas id="breathCanvas" width="280" height="280" class="rounded-full shadow-2xl"></canvas>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+                            <span id="breathActionText" class="text-xl font-bold uppercase tracking-widest text-indigo-300 transition-all duration-300">Ready</span>
+                            <span id="breathCountdown" class="text-4xl font-mono font-black text-white mt-1">4</span>
+                            <span id="breathCycleCount" class="text-xs font-mono text-slate-500 mt-2">Cycle: 0/4</span>
+                        </div>
+                    </div>
+
+                    <!-- Control Buttons -->
+                    <div class="flex items-center space-x-4">
+                        <button id="pacerToggleBtn" onclick="toggleBreathPacer()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs uppercase tracking-wider transition shadow-lg shadow-indigo-900/40">
+                            Start Somatic Loop
+                        </button>
+                        <button onclick="resetBreathPacer()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono text-xs transition">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Patterns Selector & Theory -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass-panel rounded-2xl p-5 border-slate-800">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3 flex items-center space-x-2">
+                            <i class="fa-solid fa-sliders text-indigo-400"></i>
+                            <span>Select Neural Modulation Pattern</span>
+                        </h3>
+                        <div class="space-y-2.5">
+                            <div onclick="selectBreathPattern('box')" id="pat-box" class="pattern-card p-3 rounded-xl border border-indigo-500 bg-indigo-950/30 cursor-pointer transition">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-bold text-white">Box Breathing (4-4-4-4)</span>
+                                    <span class="text-xs font-mono text-indigo-400">Navy SEAL Standard</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">Balances autonomic nervous system; halts racing heart and emotional hyper-reactivity.</p>
+                            </div>
+
+                            <div onclick="selectBreathPattern('sigh')" id="pat-sigh" class="pattern-card p-3 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-slate-700 cursor-pointer transition">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-bold text-white">Physiological Double Sigh</span>
+                                    <span class="text-xs font-mono text-emerald-400">Rapid Parasympathetic</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">2s inhale + 1s inhale top-off + 6s slow exhale. Fastest biological off-ramp.</p>
+                            </div>
+
+                            <div onclick="selectBreathPattern('relax')" id="pat-relax" class="pattern-card p-3 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-slate-700 cursor-pointer transition">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-bold text-white">4-7-8 Deep Relaxation</span>
+                                    <span class="text-xs font-mono text-purple-400">Vagal Brake</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">4s inhale, 7s hold, 8s long mouth exhale. Induces profound neurological calming.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-Up Somatic Audit -->
+                    <div class="glass-panel rounded-2xl p-5 border-slate-800">
+                        <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Van Der Kolk Somatic Body Check</h4>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <label class="flex items-center space-x-2 p-2 rounded bg-slate-900/80 border border-slate-800 cursor-pointer hover:border-slate-700">
+                                <input type="checkbox" class="rounded bg-slate-800 border-slate-700 text-indigo-600 focus:ring-0">
+                                <span>Jaw Clenched</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2 rounded bg-slate-900/80 border border-slate-800 cursor-pointer hover:border-slate-700">
+                                <input type="checkbox" class="rounded bg-slate-800 border-slate-700 text-indigo-600 focus:ring-0">
+                                <span>Gut Knotted</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2 rounded bg-slate-900/80 border border-slate-800 cursor-pointer hover:border-slate-700">
+                                <input type="checkbox" class="rounded bg-slate-800 border-slate-700 text-indigo-600 focus:ring-0">
+                                <span>Chest Tight</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2 rounded bg-slate-900/80 border border-slate-800 cursor-pointer hover:border-slate-700">
+                                <input type="checkbox" class="rounded bg-slate-800 border-slate-700 text-indigo-600 focus:ring-0">
+                                <span>Shoulders Raised</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: GRANULARITY & NEEDS ==================== -->
+        <section id="pane-granularity" class="tab-pane hidden space-y-6">
+            <div class="glass-panel rounded-2xl p-6 md:p-8">
+                <div class="max-w-3xl mb-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-950 border border-indigo-800 text-indigo-300 text-xs font-mono mb-2">
+                        <i class="fa-solid fa-atom"></i>
+                        <span>LISA FELDMAN BARRETT & MARSHALL ROSENBERG SYNTHESIS</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Affective Granularity & Universal Needs Matrix</h2>
+                    <p class="text-slate-300 text-sm mt-1">
+                        Vague labeling ("I'm upset") keeps the brain trapped in threat loops. Pinpoint your exact granular state, and the underlying universal human need that is currently unmet.
+                    </p>
+                </div>
+
+                <!-- Valence / Arousal Quadrant Filter -->
+                <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4">
+                    <span class="text-xs font-mono text-slate-400 self-center mr-2">Filter State:</span>
+                    <button onclick="filterAffect('all')" class="affect-pill active px-3 py-1 rounded-lg text-xs font-medium bg-indigo-600 text-white">All Quadrants</button>
+                    <button onclick="filterAffect('high-neg')" class="affect-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">High Arousal / Negative (Rage, Panic, Indignation)</button>
+                    <button onclick="filterAffect('low-neg')" class="affect-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Low Arousal / Negative (Depleted, Defeated, Alienated)</button>
+                    <button onclick="filterAffect('vulnerable')" class="affect-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Vulnerable / Boundary (Disrespected, Betrayed, Exposed)</button>
+                </div>
+
+                <!-- Dynamic Granularity Tags -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 mb-8" id="emotion-grid">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Selected State Diagnosis Card -->
+                <div id="granularity-analysis" class="p-6 rounded-xl bg-slate-900 border border-indigo-900/50 hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <span class="text-xs font-mono text-indigo-400 uppercase tracking-wider block">Selected Granular State</span>
+                            <h3 id="diag-emotion" class="text-2xl font-bold text-white mt-1">Indignant</h3>
+                            <p id="diag-desc" class="text-xs text-slate-300 mt-2 leading-relaxed">Feeling anger aroused by what is perceived as unfair, unworthy, or unjust treatment.</p>
+                        </div>
+                        <div class="border-t md:border-t-0 md:border-l border-slate-800 md:pl-6">
+                            <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider block">Unmet Core Human Need (NVC)</span>
+                            <h4 id="diag-need" class="text-lg font-bold text-slate-100 mt-1">Justice / Moral Integrity</h4>
+                            <p id="diag-need-desc" class="text-xs text-slate-400 mt-2">Your system is signaling an imbalance in equity, honesty, or standard enforcement.</p>
+                        </div>
+                        <div class="border-t md:border-t-0 md:border-l border-slate-800 md:pl-6 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-mono text-amber-400 uppercase tracking-wider block">Prescribed Micro-Action</span>
+                                <p id="diag-action" class="text-xs text-slate-200 mt-1.5 font-medium">Draft objective facts. Do not debate character; debate observable deliverables.</p>
+                            </div>
+                            <button onclick="sendToReframeStudio()" class="mt-4 w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold uppercase tracking-wider transition">
+                                Push To Reframe Studio &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: COGNITIVE REFRAME (CBT + STOICISM + R.A.I.N.) ==================== -->
+        <section id="pane-cognitive" class="tab-pane hidden space-y-6">
+            <div class="glass-panel rounded-2xl p-6 md:p-8">
+                <div class="max-w-3xl mb-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-950 border border-purple-800 text-purple-300 text-xs font-mono mb-2">
+                        <i class="fa-solid fa-code-branch"></i>
+                        <span>THE STIMULUS-RESPONSE EXPANSION ENGINE</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">4-Step Cognitive Disentanglement & Reframing</h2>
+                    <p class="text-slate-300 text-sm mt-1">
+                        Apply the *Crucial Conversations* "Path to Action" and Epictetus's Dichotomy of Control to eliminate toxic mental stories before taking action.
+                    </p>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Step 1: Raw Observation vs Story -->
+                    <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-bold font-mono text-indigo-400 uppercase tracking-wider">
+                                Step 1: The Hard Observable Facts (No Interpretations)
+                            </label>
+                            <span class="text-xs text-slate-500 font-mono">Camera-Test: What would a CCTV capture?</span>
+                        </div>
+                        <textarea id="reframe-facts" rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-indigo-500 placeholder-slate-600" placeholder="e.g., 'At 2:15 PM, Mark spoke over my presentation and stated the deadline is moved to Friday without prior consultation.'"></textarea>
+                    </div>
+
+                    <!-- Step 2: The Automatic Chimp Story -->
+                    <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-bold font-mono text-rose-400 uppercase tracking-wider">
+                                Step 2: The Narrative Story My Brain Invented (The 'Chimp' / Shadow)
+                            </label>
+                            <span class="text-xs text-slate-500 font-mono">Victim, Villain, or Helpless Story</span>
+                        </div>
+                        <textarea id="reframe-story" rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-rose-500 placeholder-slate-600" placeholder="e.g., 'He has zero respect for my authority, he is purposely trying to make me fail in front of leadership.'"></textarea>
+                    </div>
+
+                    <!-- Step 3: Dichotomy of Control Audit -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800">
+                            <label class="text-xs font-bold font-mono text-slate-400 uppercase tracking-wider block mb-2">
+                                <i class="fa-solid fa-ban text-rose-500 mr-1.5"></i> Outside My 100% Direct Control
+                            </label>
+                            <textarea id="reframe-outside" rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-slate-700 placeholder-slate-600" placeholder="e.g., His tone, his hidden motives, his mood, what the VP thinks right this second."></textarea>
+                        </div>
+                        <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800">
+                            <label class="text-xs font-bold font-mono text-emerald-400 uppercase tracking-wider block mb-2">
+                                <i class="fa-solid fa-check-double text-emerald-500 mr-1.5"></i> 100% In My Direct Control
+                            </label>
+                            <textarea id="reframe-inside" rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-emerald-500 placeholder-slate-600" placeholder="e.g., My breathing, my tone of voice, requesting a 1-on-1 clarify meeting, my work documentation."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: The Empowered Stoic Synthesis (R.A.I.N. Reframe) -->
+                    <div class="bg-slate-900/90 p-5 rounded-xl border border-indigo-900/60">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-bold font-mono text-indigo-300 uppercase tracking-wider">
+                                Step 4: The Empowered Master Reframe
+                            </label>
+                            <button onclick="generateAutoReframe()" class="text-xs text-indigo-400 hover:text-indigo-300 font-mono underline flex items-center space-x-1">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Synthesize Optimal Reframe</span>
+                            </button>
+                        </div>
+                        <div id="reframe-output-box" class="p-4 rounded-lg bg-slate-950 border border-slate-800 text-sm text-slate-200 font-mono leading-relaxed min-h-[70px] flex items-center">
+                            Fill in the fields above or click "Synthesize Optimal Reframe" to generate an executive-grade mental model.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: TACTICAL SCRIPTING ==================== -->
+        <section id="pane-scripting" class="tab-pane hidden space-y-6">
+            <div class="glass-panel rounded-2xl p-6 md:p-8">
+                <div class="max-w-3xl mb-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-950 border border-emerald-800 text-emerald-300 text-xs font-mono mb-2">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span>CHRIS VOSS & PATTERSON CONVERSATION ENGINE</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Tactical Communication & Script Generator</h2>
+                    <p class="text-slate-300 text-sm mt-1">
+                        Formulate bulletproof verbal and written responses using the *Crucial Conversations* STATE framework, Tactical Empathy labels, and Calibrated Open Questions.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Script Parameter Inputs -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div>
+                            <label class="text-xs font-mono uppercase text-slate-400 block mb-1">Scenario Archetype</label>
+                            <select id="script-archetype" onchange="updateScriptDraft()" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                                <option value="boundary">Boundary Defense / Pushing Back on Unreasonable Demand</option>
+                                <option value="interruption">Public Disrespect / Interruption In Meeting</option>
+                                <option value="underperformance">Addressing Underperformance / Broken Commitment</option>
+                                <option value="gaslight">Clarifying Ambiguity / Defending Against Gaslighting</option>
+                                <option value="emotional-partner">De-escalating High Emotion / Stonewalling</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-mono uppercase text-slate-400 block mb-1">Target Person / Stakeholder</label>
+                            <input type="text" id="script-target" value="Alex" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-mono uppercase text-slate-400 block mb-1">Specific Issue (Core Fact)</label>
+                            <input type="text" id="script-issue" value="The project scope was expanded by 40% without adjusting the timeline or headcount" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-mono uppercase text-slate-400 block mb-1">Tone Calibration</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="setScriptTone('assertive')" id="tone-assertive" class="tone-btn px-3 py-2 rounded bg-indigo-600 text-white text-xs font-medium">Assertive & Firm</button>
+                                <button onclick="setScriptTone('empathic')" id="tone-empathic" class="tone-btn px-3 py-2 rounded bg-slate-800 text-slate-300 text-xs font-medium">Tactical Empathy</button>
+                                <button onclick="setScriptTone('inquiry')" id="tone-inquiry" class="tone-btn px-3 py-2 rounded bg-slate-800 text-slate-300 text-xs font-medium">Socratic Inquiry</button>
+                            </div>
+                        </div>
+
+                        <button onclick="updateScriptDraft()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs uppercase tracking-wider rounded-lg transition">
+                            Regenerate Script
+                        </button>
+                    </div>
+
+                    <!-- Generated Dynamic Output Cards -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Spoken Verbal Script -->
+                        <div class="bg-slate-900 p-5 rounded-xl border border-slate-800">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                                    <i class="fa-solid fa-comment-dots mr-1.5"></i> Spoken In-Person / Verbal Track
+                                </span>
+                                <button onclick="copyElementText('script-spoken-output')" class="text-xs text-slate-400 hover:text-white font-mono">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <div id="script-spoken-output" class="p-4 rounded bg-slate-950 border border-slate-800/80 text-sm font-sans text-slate-200 leading-relaxed italic">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Written Email / Slack Version -->
+                        <div class="bg-slate-900 p-5 rounded-xl border border-slate-800">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider">
+                                    <i class="fa-solid fa-envelope mr-1.5"></i> Written (Email / Slack Message)
+                                </span>
+                                <button onclick="copyElementText('script-written-output')" class="text-xs text-slate-400 hover:text-white font-mono">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <div id="script-written-output" class="p-4 rounded bg-slate-950 border border-slate-800/80 text-sm font-sans text-slate-200 leading-relaxed whitespace-pre-line">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Tactical Voss Notes -->
+                        <div class="p-4 rounded-xl bg-slate-950 border border-indigo-950 flex items-start space-x-3">
+                            <i class="fa-solid fa-lightbulb text-amber-400 mt-1"></i>
+                            <div class="text-xs text-slate-300 leading-relaxed" id="script-voss-tip">
+                                <strong>Voss Rule:</strong> Never tell them they are wrong. Use calibrated 'How' questions: <em>"How am I supposed to achieve quality execution with the currently allocated timeline?"</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: SCENARIO SIMULATOR ==================== -->
+        <section id="pane-simulator" class="tab-pane hidden space-y-6">
+            <div class="glass-panel rounded-2xl p-6 md:p-8">
+                <div class="max-w-3xl mb-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-950 border border-amber-800 text-amber-300 text-xs font-mono mb-2">
+                        <i class="fa-solid fa-crosshairs"></i>
+                        <span>PSYCHOLOGICAL FLIGHT SIMULATOR</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Interactive Pressure Simulator</h2>
+                    <p class="text-slate-300 text-sm mt-1">
+                        Test and calibrate your real-time responses against realistic high-conflict archetypes. Choose the response that exhibits highest emotional mastery.
+                    </p>
+                </div>
+
+                <!-- Simulation Arena -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-rose-400 text-lg font-bold" id="sim-avatar">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-white" id="sim-character-name">Director Vance (Aggressive Senior Executive)</h3>
+                                <span class="text-xs font-mono text-rose-400" id="sim-scenario-title">Scenario 1: Public Criticism in Executive Review</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs font-mono text-slate-400">Score:</span>
+                            <span id="sim-score" class="text-base font-mono font-bold text-indigo-400">0 pts</span>
+                        </div>
+                    </div>
+
+                    <!-- Adversary Dialog Prompt -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 mb-6">
+                        <p class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Incoming Confrontation:</p>
+                        <blockquote class="text-base font-medium text-rose-200 italic" id="sim-dialogue">
+                            "This quarterly roadmap is completely detached from reality. Who approved this garbage? Are we paying your team to build fantasies while our margins collapse?"
+                        </blockquote>
+                    </div>
+
+                    <!-- Options Choices -->
+                    <div class="space-y-3" id="sim-options-container">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Simulation Feedback Box -->
+                    <div id="sim-feedback" class="mt-6 p-4 rounded-xl bg-slate-950 border border-slate-800 hidden">
+                        <div class="flex items-start space-x-3">
+                            <div id="sim-feedback-icon" class="text-lg mt-0.5"></div>
+                            <div>
+                                <h4 id="sim-feedback-title" class="text-sm font-bold text-white">Analysis</h4>
+                                <p id="sim-feedback-desc" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+                                <button onclick="nextScenario()" id="sim-next-btn" class="mt-3 px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-semibold uppercase tracking-wider transition">
+                                    Next Challenge &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 7: MASTERY JOURNAL / AAR ==================== -->
+        <section id="pane-log" class="tab-pane hidden space-y-6">
+            <div class="glass-panel rounded-2xl p-6 md:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-mono mb-2">
+                            <i class="fa-solid fa-database"></i>
+                            <span>MILITARY AFTER-ACTION REVIEW (AAR)</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white">Incident De-Brief & Neural Growth Log</h2>
+                        <p class="text-slate-300 text-sm mt-1">
+                            Reflect on emotional spikes. Logging incidents builds synaptic pathways for future self-regulation.
+                        </p>
+                    </div>
+                    <button onclick="saveAARLog()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-lg shadow-emerald-900/30">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Incident Entry
+                    </button>
+                </div>
+
+                <!-- Incident Form -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                    <div>
+                        <label class="text-xs font-mono uppercase text-slate-400 block mb-1">Trigger Event / Date</label>
+                        <input type="text" id="log-trigger" placeholder="e.g., Performance Review friction with VP" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="text-xs font-mono uppercase text-slate-400 block mb-1">Physiological Hijack Rating (1 - 10)</label>
+                        <input type="range" id="log-hijack" min="1" max="10" value="7" class="w-full accent-indigo-500 bg-slate-900 h-2 rounded-lg cursor-pointer" oninput="document.getElementById('hijack-val').innerText = this.value">
+                        <div class="flex justify-between text-xs font-mono text-slate-500 mt-1">
+                            <span>1 (Calm)</span>
+                            <span class="text-indigo-400 font-bold" id="hijack-val">7</span>
+                            <span>10 (Full Blackout Rage)</span>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-xs font-mono uppercase text-slate-400 block mb-1">What went well? (Gap between Stimulus & Response)</label>
+                        <textarea id="log-success" rows="2" placeholder="e.g., Paused 4 seconds before answering; did not return insults." class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-xs font-mono uppercase text-slate-400 block mb-1">What will I execute differently next time? (Future Script)</label>
+                        <textarea id="log-improvement" rows="2" placeholder="e.g., Use labeling faster: 'It sounds like the timeline is creating severe anxiety for your team.'" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"></textarea>
+                    </div>
+                </div>
+
+                <!-- Historical Log Table -->
+                <div class="border-t border-slate-800 pt-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4 font-mono">Saved AAR Log Entries (Stored Locally)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-slate-400 font-mono border-b border-slate-800">
+                                <tr>
+                                    <th class="p-3">Date</th>
+                                    <th class="p-3">Trigger Event</th>
+                                    <th class="p-3">Intensity</th>
+                                    <th class="p-3">Key Lesson</th>
+                                    <th class="p-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="log-table-body" class="divide-y divide-slate-800 font-sans">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 bg-slate-900/40 py-4 text-center text-xs font-mono text-slate-500">
+        EQUANIMITY OS // GROUNDED IN NEUROBIOLOGY, NVC, STOICISM & TACTICAL EMPATHY
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ENGINE ==================== -->
+    <script>
+        // --- 1. GLOBAL STATE & NAVIGATION ---
+        const state = {
+            currentTab: 'sos',
+            sosInterval: null,
+            sosSeconds: 90,
+            pacerInterval: null,
+            pacerActive: false,
+            pacerPattern: 'box', // box, sigh, relax
+            pacerStep: 0,
+            pacerCycle: 0,
+            selectedEmotion: null,
+            scriptTone: 'assertive',
+            simIndex: 0,
+            simScore: 0,
+            logs: JSON.parse(localStorage.getItem('equanimity_logs') || '[]')
+        };
+
+        function switchTab(tabId) {
+            state.currentTab = tabId;
+            document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-slate-800', 'text-white', 'border-b-2', 'border-indigo-500');
+                el.classList.add('text-slate-400');
+            });
+
+            const targetPane = document.getElementById(`pane-${tabId}`);
+            const targetBtn = document.getElementById(`tab-${tabId}`);
+            if (targetPane) targetPane.classList.remove('hidden');
+            if (targetBtn) {
+                targetBtn.classList.add('bg-slate-800', 'text-white');
+                targetBtn.classList.remove('text-slate-400');
+            }
+
+            if (tabId === 'somatic') {
+                initCanvasPacer();
+            }
+        }
+
+        // --- 2. SOS TIMER ENGINE ---
+        function startSOSTimer() {
+            clearInterval(state.sosInterval);
+            state.sosSeconds = 90;
+            const display = document.getElementById('sos-timer-display');
+            const btn = document.getElementById('sos-start-btn');
+            btn.innerText = 'Resetting Bio-Load...';
+            btn.classList.add('opacity-75');
+
+            state.sosInterval = setInterval(() => {
+                state.sosSeconds--;
+                const mins = Math.floor(state.sosSeconds / 60);
+                const secs = state.sosSeconds % 60;
+                display.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+                if (state.sosSeconds <= 0) {
+                    clearInterval(state.sosInterval);
+                    display.innerText = "00:00";
+                    btn.innerText = "Cortisol Surge Cleared";
+                    btn.classList.remove('opacity-75');
+                    alert("90-Second Bio-Chemical Reset Complete. Pre-frontal cortex oxygenation restored.");
+                }
+            }, 1000);
+        }
+
+        function triggerHapticPacer(cycles) {
+            switchTab('somatic');
+            selectBreathPattern('sigh');
+            toggleBreathPacer(true);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            alert("Copied to clipboard: \"" + text + "\"");
+        }
+
+        function copyElementText(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                navigator.clipboard.writeText(el.innerText);
+                alert("Copied script to clipboard!");
+            }
+        }
+
+        // --- 3. SOMATOSENSORY CANVAS PACER ---
+        const pacerConfigs = {
+            box: {
+                name: 'Box Breathing (4-4-4-4)',
+                steps: [
+                    { name: 'Inhale', duration: 4, grow: true },
+                    { name: 'Hold', duration: 4, grow: false },
+                    { name: 'Exhale', duration: 4, grow: false, shrink: true },
+                    { name: 'Hold', duration: 4, grow: false }
+                ]
+            },
+            sigh: {
+                name: 'Physiological Double Sigh (2-1-6)',
+                steps: [
+                    { name: 'Inhale (Nose)', duration: 2, grow: true },
+                    { name: 'Top-Off Inhale', duration: 1, grow: true },
+                    { name: 'Slow Exhale (Mouth)', duration: 6, shrink: true }
+                ]
+            },
+            relax: {
+                name: '4-7-8 Deep Vagal Brake',
+                steps: [
+                    { name: 'Inhale (Nose)', duration: 4, grow: true },
+                    { name: 'Hold Breath', duration: 7, grow: false },
+                    { name: 'Exhale (Mouth)', duration: 8, shrink: true }
+                ]
+            }
+        };
+
+        let canvas, ctx, animFrameId, radius = 50, targetRadius = 50, currentDuration = 4, stepTimeElapsed = 0;
+
+        function initCanvasPacer() {
+            canvas = document.getElementById('breathCanvas');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            drawPacerCircle(60);
+        }
+
+        function selectBreathPattern(pat) {
+            state.pacerPattern = pat;
+            document.querySelectorAll('.pattern-card').forEach(c => {
+                c.classList.remove('border-indigo-500', 'bg-indigo-950/30');
+                c.classList.add('border-slate-800', 'bg-slate-900/40');
+            });
+            const activeCard = document.getElementById(`pat-${pat}`);
+            if (activeCard) {
+                activeCard.classList.add('border-indigo-500', 'bg-indigo-950/30');
+                activeCard.classList.remove('border-slate-800', 'bg-slate-900/40');
+            }
+            document.getElementById('pacer-pattern-name').innerText = pacerConfigs[pat].name;
+            resetBreathPacer();
+        }
+
+        function drawPacerCircle(r) {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Glow Background
+            const grad = ctx.createRadialGradient(140, 140, 10, 140, 140, r + 20);
+            grad.addColorStop(0, 'rgba(99, 102, 241, 0.4)');
+            grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(140, 140, r + 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Main Circle Ring
+            ctx.strokeStyle = '#6366f1';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(140, 140, r, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Inner Core
+            ctx.fillStyle = 'rgba(99, 102, 241, 0.15)';
+            ctx.beginPath();
+            ctx.arc(140, 140, r - 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function toggleBreathPacer(forceStart = false) {
+            const btn = document.getElementById('pacerToggleBtn');
+            if (state.pacerActive && !forceStart) {
+                state.pacerActive = false;
+                btn.innerText = "Start Somatic Loop";
+                btn.classList.remove('bg-rose-600');
+                btn.classList.add('bg-indigo-600');
+                cancelAnimationFrame(animFrameId);
+            } else {
+                state.pacerActive = true;
+                btn.innerText = "Stop Somatic Loop";
+                btn.classList.remove('bg-indigo-600');
+                btn.classList.add('bg-rose-600');
+                runPacerLoop();
+            }
+        }
+
+        function resetBreathPacer() {
+            state.pacerActive = false;
+            state.pacerStep = 0;
+            state.pacerCycle = 0;
+            document.getElementById('pacerToggleBtn').innerText = "Start Somatic Loop";
+            document.getElementById('breathActionText').innerText = "Ready";
+            document.getElementById('breathCountdown').innerText = "4";
+            document.getElementById('breathCycleCount').innerText = "Cycle: 0/4";
+            drawPacerCircle(60);
+        }
+
+        let lastTimestamp = null;
+        function runPacerLoop() {
+            if (!state.pacerActive) return;
+
+            const config = pacerConfigs[state.pacerPattern];
+            const currentStepData = config.steps[state.pacerStep];
+
+            let count = currentStepData.duration;
+            document.getElementById('breathActionText').innerText = currentStepData.name;
+            document.getElementById('breathCountdown').innerText = count;
+
+            let stepRemaining = currentStepData.duration;
+
+            clearInterval(state.pacerInterval);
+            state.pacerInterval = setInterval(() => {
+                stepRemaining--;
+                document.getElementById('breathCountdown').innerText = stepRemaining > 0 ? stepRemaining : 1;
+
+                if (stepRemaining <= 0) {
+                    clearInterval(state.pacerInterval);
+                    state.pacerStep++;
+                    if (state.pacerStep >= config.steps.length) {
+                        state.pacerStep = 0;
+                        state.pacerCycle++;
+                        document.getElementById('breathCycleCount').innerText = `Cycle: ${state.pacerCycle}/4`;
+                    }
+                    runPacerLoop();
+                }
+            }, 1000);
+
+            animateCanvas(currentStepData);
+        }
+
+        function animateCanvas(stepData) {
+            let startR = radius;
+            let endR = stepData.grow ? 110 : (stepData.shrink ? 50 : radius);
+            let duration = stepData.duration * 1000;
+            let startTime = performance.now();
+
+            function frame(time) {
+                if (!state.pacerActive) return;
+                let elapsed = time - startTime;
+                let progress = Math.min(elapsed / duration, 1);
+                radius = startR + (endR - startR) * progress;
+                drawPacerCircle(radius);
+                if (progress < 1) {
+                    animFrameId = requestAnimationFrame(frame);
+                }
+            }
+            cancelAnimationFrame(animFrameId);
+            animFrameId = requestAnimationFrame(frame);
+        }
+
+        // --- 4. EMOTIONAL GRANULARITY DATA & LOGIC ---
+        const emotionsDB = [
+            { id: 'indignant', name: 'Indignant', category: 'high-neg', desc: 'Anger sparked by perceived unfairness, disrespect, or ethical violation.', need: 'Justice & Fairness', action: 'Draft verified facts only. Separate conduct from character.' },
+            { id: 'invalidated', name: 'Invalidated', category: 'vulnerable', desc: 'Feeling your experience, input, or effort is actively dismissed or trivialized.', need: 'Recognition & Respect', action: 'Execute an Accusation Audit: "It seems like you believe my contribution was negligible..."' },
+            { id: 'overwhelmed', name: 'Sensory Overloaded', category: 'high-neg', desc: 'Neural throughput maxed; unable to process further inputs.', need: 'Space & Autonomy', action: 'Execute 10-minute strategic retreat. No immediate reply permitted.' },
+            { id: 'disenfranchised', name: 'Disenfranchised', category: 'low-neg', desc: 'Feeling stripped of power, rights, or meaningful agency in decision-making.', need: 'Agency & Influence', action: 'Formulate calibrated "How" questions to place burden of problem-solving back on the group.' },
+            { id: 'humiliated', name: 'Publicly Exposed', category: 'vulnerable', desc: 'Intense shame spike triggered by perceived public failure or attack.', need: 'Dignity & Psychological Safety', action: 'Slow pace of voice by 30%. Speak with deep resonance; do not fidget or justify.' },
+            { id: 'alienated', name: 'Alienated / Excluded', category: 'low-neg', desc: 'Feeling detached or intentionally cordoned off from the core group.', need: 'Belonging & Connection', action: 'Seek direct 1-on-1 alignment rather than confronting large group dynamics.' },
+            { id: 'anxious', name: 'Anticipatory Dread', category: 'high-neg', desc: 'Hyper-vigilant scanning for future catastrophe or personal attack.', need: 'Predictability & Safety', action: 'Audit Dichotomy of Control. Define worst-case scenario and specific contingency.' },
+            { id: 'depleted', name: 'Bio-Depleted', category: 'low-neg', desc: 'Total exhaustion of glucose and neural bandwidth; zero willpower buffer.', need: 'Rest & Nourishment', action: 'Cease strategic negotiations immediately until sleep/food baseline is restored.' },
+            { id: 'betrayed', name: 'Breached Trust', category: 'vulnerable', desc: 'Shock and grief at the unilateral violation of an explicit or implicit pact.', need: 'Integrity & Transparency', action: 'Document chronological paper trail. Avoid emotional confrontation without metrics.' },
+            { id: 'frustrated', name: 'Goal Blocked', category: 'high-neg', desc: 'Friction between high effort and zero forward progress due to external roadblocks.', need: 'Competence & Progress', action: 'Identify root-cause blocker and request specific resource unlock.' },
+            { id: 'unheard', name: 'Unheard / Stonewalled', category: 'vulnerable', desc: 'Speaking into an intentional void; passive-aggressive refusal to engage.', need: 'Attunement & Clarity', action: 'Mirror the silence: "It seems like there is hesitation to address this directly."' },
+            { id: 'defensive', name: 'Under Threat', category: 'high-neg', desc: 'Automatic impulse to counter-attack, justify, or deflect responsibility.', need: 'Self-Protection & Honor', action: 'Step to their side of the table: Agree with any 1% grain of truth in their critique first.' }
+        ];
+
+        function renderEmotions(filter = 'all') {
+            const grid = document.getElementById('emotion-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' ? emotionsDB : emotionsDB.filter(e => e.category === filter || (filter === 'vulnerable' && e.category === 'vulnerable'));
+            filtered.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `p-2.5 rounded-lg border text-left transition text-xs ${state.selectedEmotion?.id === item.id ? 'bg-indigo-950 border-indigo-400 text-white font-bold' : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-slate-700'}`;
+                btn.innerHTML = `<span class="block font-medium">${item.name}</span>`;
+                btn.onclick = () => selectEmotion(item);
+                grid.appendChild(btn);
+            });
+        }
+
+        function filterAffect(cat) {
+            document.querySelectorAll('.affect-pill').forEach(p => {
+                p.classList.remove('bg-indigo-600', 'text-white');
+                p.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            event.target.classList.add('bg-indigo-600', 'text-white');
+            event.target.classList.remove('bg-slate-800', 'text-slate-300');
+            renderEmotions(cat);
+        }
+
+        function selectEmotion(emotion) {
+            state.selectedEmotion = emotion;
+            renderEmotions();
+            const panel = document.getElementById('granularity-analysis');
+            panel.classList.remove('hidden');
+
+            document.getElementById('diag-emotion').innerText = emotion.name;
+            document.getElementById('diag-desc').innerText = emotion.desc;
+            document.getElementById('diag-need').innerText = emotion.need;
+            document.getElementById('diag-action').innerText = emotion.action;
+        }
+
+        function sendToReframeStudio() {
+            if (!state.selectedEmotion) return;
+            switchTab('cognitive');
+            document.getElementById('reframe-story').value = `I am feeling deeply ${state.selectedEmotion.name} because my core need for ${state.selectedEmotion.need} is being violated.`;
+        }
+
+        // --- 5. COGNITIVE REFRAME ENGINE ---
+        function generateAutoReframe() {
+            const facts = document.getElementById('reframe-facts').value.trim();
+            const story = document.getElementById('reframe-story').value.trim();
+            const inside = document.getElementById('reframe-inside').value.trim();
+
+            if (!facts && !story) {
+                alert("Please enter facts and your current story above to synthesize a reframe.");
+                return;
+            }
+
+            const output = `RE-APPRAISAL SYNTHESIS (Stoic Gap Activated):
+1. Objective Reality: "${facts || 'Events unfolded outside my preference.'}"
+2. Story Discarded: Discarded the assumption that this was a targeted, malicious slight. People are rarely against you; they are almost always for themselves.
+3. Radical Focus: I surrender desire to control their perspective. I maintain 100% stewardship over: "${inside || 'My poise, calibrated questions, and subsequent actions.'}"
+4. Strategic Posture: "This friction is data, not a disaster. It is an opportunity to practice tactical clarity."`;
+
+            document.getElementById('reframe-output-box').innerText = output;
+        }
+
+        // --- 6. TACTICAL SCRIPT BUILDER ---
+        const scriptArchetypes = {
+            boundary: {
+                spoken: (target, issue) => `"Alex, I want to be 100% transparent with you. Looking at our commitment, ${issue.toLowerCase()}. If we take this on without adjusting existing milestones, execution quality will suffer. How would you like to reprioritize the current queue?"`,
+                written: (target, issue) => `Hi Alex,\n\nI am committed to ensuring we maintain high standards across our deliverables. Regarding recent updates: ${issue}.\n\nTo ensure we execute effectively, which of our existing priorities should we decelerate to accommodate this? Let me know your preference.`,
+                tip: "Chris Voss Rule: Use 'How would you like to prioritize?' This forces the other party to own the logistical constraints without saying 'No'."
+            },
+            interruption: {
+                spoken: (target, issue) => `"${target}, excuse me—let me finish this data point so the team has the full context, and then I will gladly hand the floor to you."`,
+                written: (target, issue) => `Hi ${target},\n\nFollowing up on today's review regarding: ${issue}.\n\nI want to make sure all context was fully captured. Here are the 3 remaining facts to incorporate before our final sign-off.`,
+                tip: "Crucial Conversations: Speak tentatively but hold your physical and temporal space. Do not speed up when interrupted; maintain a measured cadence."
+            },
+            underperformance: {
+                spoken: (target, issue) => `"${target}, we agreed on specific deliverables last Tuesday, but currently: ${issue.toLowerCase()}. It seems like there is a systemic roadblock preventing you from hitting the timeline. What is getting in the way?"`,
+                written: (target, issue) => `Hi ${target},\n\nI'm reviewing our agreed-upon milestones for the week and noticed that: ${issue}.\n\nLet's connect for 10 minutes today to identify what roadblock is in place and how we can unblock the pathway.`,
+                tip: "Tactical Empathy: Label the obstacle ('It seems like there is a roadblock') rather than attacking character ('You are unreliable')."
+            },
+            gaslight: {
+                spoken: (target, issue) => `"It sounds like your recollection differs from the written documentation. Because clarity protects both of us, let's pull up the timestamped scope from Thursday and align from the shared facts."`,
+                written: (target, issue) => `Hi ${target},\n\nTo ensure everyone is aligned on the same single source of truth, here is the recap of the exact agreed parameters regarding ${issue.toLowerCase()}.\n\nPlease review and confirm if anything here differs from your log.`,
+                tip: "Pool of Shared Meaning: Never debate 'memory' or 'impressions'. Anchor entirely to timestamped deliverables."
+            },
+            'emotional-partner': {
+                spoken: (target, issue) => `"It seems like you are feeling completely overwhelmed and unheard right now, and it feels like I have failed to understand what you need. I love you, and I want to listen. I am sitting down to hear you."`,
+                written: (target, issue) => `Hi ${target},\n\nI recognize emotions were running high earlier regarding ${issue.toLowerCase()}.\n\nYour perspective matters deeply to me. Whenever you are ready to talk, I am ready to listen without defending myself.`,
+                tip: "NVC + Gottman Method: Validate emotional reality before attempting cognitive problem-solving. Connection must precede correction."
+            }
+        };
+
+        function setScriptTone(tone) {
+            state.scriptTone = tone;
+            document.querySelectorAll('.tone-btn').forEach(b => {
+                b.classList.remove('bg-indigo-600', 'text-white');
+                b.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            const activeBtn = document.getElementById(`tone-${tone}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-indigo-600', 'text-white');
+                activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            }
+            updateScriptDraft();
+        }
+
+        function updateScriptDraft() {
+            const arch = document.getElementById('script-archetype').value;
+            const target = document.getElementById('script-target').value.trim() || 'Alex';
+            const issue = document.getElementById('script-issue').value.trim() || 'the deliverables are misaligned';
+
+            const data = scriptArchetypes[arch];
+            if (data) {
+                document.getElementById('script-spoken-output').innerText = data.spoken(target, issue);
+                document.getElementById('script-written-output').innerText = data.written(target, issue);
+                document.getElementById('script-voss-tip').innerHTML = `<strong>Mastery Principle:</strong> ${data.tip}`;
+            }
+        }
+
+        // --- 7. SCENARIO SIMULATOR ---
+        const scenarios = [
+            {
+                avatar: '<i class="fa-solid fa-user-tie"></i>',
+                character: 'Director Vance (Aggressive Senior Executive)',
+                title: 'Scenario 1: Public Criticism in Executive Review',
+                dialogue: '"This quarterly roadmap is completely detached from reality. Who approved this garbage? Are we paying your team to build fantasies while our margins collapse?"',
+                options: [
+                    {
+                        text: 'Defend: "We worked 60 hours this week on this and followed the guidelines your VP gave us!"',
+                        correct: false,
+                        feedback: 'Defensive justification triggers the Amygdala Hijack loop. You accepted their framing and engaged in a status war.',
+                        score: -10
+                    },
+                    {
+                        text: 'Tactical Empathy + Calibrated Pivot: "It sounds like you are under intense margin pressure from the board, and you see severe risk in these assumptions. Which specific margin metric are we missing by the widest margin?"',
+                        correct: true,
+                        feedback: 'Flawless execution of Voss Tactical Labeling. You acknowledged their underlying emotion (margin terror), removed personal ego, and directed focus onto objective metrics.',
+                        score: +25
+                    },
+                    {
+                        text: 'Passive-Aggressive: Say nothing, look down at laptop, and complain to colleagues in Slack immediately after.',
+                        correct: false,
+                        feedback: 'Classic "Silence/Violence" trap from Crucial Conversations. Fails to build a Pool of Shared Meaning and preserves resentment.',
+                        score: -15
+                    }
+                ]
+            },
+            {
+                avatar: '<i class="fa-solid fa-user-shield"></i>',
+                character: 'Elena (Stonewalling Cross-Functional Lead)',
+                title: 'Scenario 2: Active Sabotage & Refusal to Collaborate',
+                dialogue: '"I received your three emails. I didn’t reply because your request is not our team’s problem. Figure it out yourself."',
+                options: [
+                    {
+                        text: 'Escalate to VP: CC her boss on a high-priority email demanding immediate compliance.',
+                        correct: false,
+                        feedback: 'Violates psychological safety and guarantees future covert sabotage.',
+                        score: -10
+                    },
+                    {
+                        text: 'Accusation Audit + Mirror: "It sounds like you feel our department treats you like an on-demand service desk without respecting your team\'s existing bandwidth. How can we structure this so it doesn\'t derail your primary OKRs?"',
+                        correct: true,
+                        feedback: 'Master-level NVC & Negotiation. You named her hidden grievance before she did, immediately dropping her defensiveness.',
+                        score: +25
+                    },
+                    {
+                        text: 'Counter-Attack: "If you don’t do your job, the entire release will fail and everyone will know it was your fault."',
+                        correct: false,
+                        feedback: 'Creates a zero-sum death match. Her brain will double down on defiance to protect self-image.',
+                        score: -20
+                    }
+                ]
+            }
+        ];
+
+        function renderScenario() {
+            const scn = scenarios[state.simIndex];
+            if (!scn) {
+                document.getElementById('sim-options-container').innerHTML = `
+                    <div class="p-6 text-center text-emerald-400 font-mono font-bold bg-slate-950 rounded-xl border border-emerald-900">
+                        🎉 ALL SIMULATION MODULES COMPLETED // Final Score: ${state.simScore} pts
+                        <button onclick="state.simIndex=0; state.simScore=0; renderScenario();" class="block mx-auto mt-4 px-4 py-2 bg-indigo-600 text-white rounded text-xs font-sans uppercase">Restart Simulator</button>
+                    </div>`;
+                return;
+            }
+
+            document.getElementById('sim-avatar').innerHTML = scn.avatar;
+            document.getElementById('sim-character-name').innerText = scn.character;
+            document.getElementById('sim-scenario-title').innerText = scn.title;
+            document.getElementById('sim-dialogue').innerText = scn.dialogue;
+            document.getElementById('sim-feedback').classList.add('hidden');
+
+            const container = document.getElementById('sim-options-container');
+            container.innerHTML = '';
+
+            scn.options.forEach((opt, idx) => {
+                const b = document.createElement('button');
+                b.className = "w-full text-left p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-indigo-500 transition text-sm text-slate-200 leading-snug";
+                b.innerHTML = `<span class="font-mono text-indigo-400 font-bold mr-2">[Option ${idx+1}]</span> ${opt.text}`;
+                b.onclick = () => selectSimOption(opt);
+                container.appendChild(b);
+            });
+        }
+
+        function selectSimOption(opt) {
+            state.simScore += opt.score;
+            document.getElementById('sim-score').innerText = `${state.simScore} pts`;
+
+            const fb = document.getElementById('sim-feedback');
+            fb.classList.remove('hidden');
+
+            const icon = document.getElementById('sim-feedback-icon');
+            const title = document.getElementById('sim-feedback-title');
+            const desc = document.getElementById('sim-feedback-desc');
+
+            if (opt.correct) {
+                fb.className = "mt-6 p-4 rounded-xl bg-emerald-950/40 border border-emerald-800 block";
+                icon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+                title.innerText = "Mastery Response Selected (+25 Pts)";
+                title.className = "text-sm font-bold text-emerald-300";
+            } else {
+                fb.className = "mt-6 p-4 rounded-xl bg-rose-950/40 border border-rose-800 block";
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-400"></i>';
+                title.innerText = `Sub-Optimal Reaction (${opt.score} Pts)`;
+                title.className = "text-sm font-bold text-rose-300";
+            }
+            desc.innerText = opt.feedback;
+        }
+
+        function nextScenario() {
+            state.simIndex++;
+            renderScenario();
+        }
+
+        // --- 8. MASTERY JOURNAL & AAR ---
+        function saveAARLog() {
+            const trigger = document.getElementById('log-trigger').value.trim();
+            const hijack = document.getElementById('log-hijack').value;
+            const success = document.getElementById('log-success').value.trim();
+            const improvement = document.getElementById('log-improvement').value.trim();
+
+            if (!trigger) {
+                alert("Please specify the Trigger Event before saving.");
+                return;
+            }
+
+            const entry = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString(),
+                trigger,
+                hijack,
+                success: success || 'Maintained composure.',
+                improvement: improvement || 'Continue practicing pausing.'
+            };
+
+            state.logs.unshift(entry);
+            localStorage.setItem('equanimity_logs', JSON.stringify(state.logs));
+            renderLogTable();
+
+            document.getElementById('log-trigger').value = '';
+            document.getElementById('log-success').value = '';
+            document.getElementById('log-improvement').value = '';
+            alert("Incident debrief securely logged.");
+        }
+
+        function renderLogTable() {
+            const tbody = document.getElementById('log-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (state.logs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-500 font-mono">No incident debriefs logged yet.</td></tr>';
+                return;
+            }
+
+            state.logs.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-900/50 transition";
+                tr.innerHTML = `
+                    <td class="p-3 font-mono text-slate-400">${item.date}</td>
+                    <td class="p-3 text-slate-200 font-medium">${item.trigger}</td>
+                    <td class="p-3 font-mono"><span class="px-2 py-0.5 rounded ${item.hijack > 6 ? 'bg-rose-950 text-rose-300 border border-rose-800' : 'bg-indigo-950 text-indigo-300 border border-indigo-800'}">${item.hijack}/10</span></td>
+                    <td class="p-3 text-slate-300 max-w-xs truncate">${item.improvement}</td>
+                    <td class="p-3 text-right font-mono"><button onclick="deleteLog(${item.id})" class="text-slate-500 hover:text-rose-400 transition"><i class="fa-solid fa-trash"></i></button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteLog(id) {
+            state.logs = state.logs.filter(l => l.id !== id);
+            localStorage.setItem('equanimity_logs', JSON.stringify(state.logs));
+            renderLogTable();
+        }
+
+        function exportFullSession() {
+            const exportData = {
+                version: "3.5",
+                timestamp: new Date().toISOString(),
+                savedLogs: state.logs,
+                activeReframe: {
+                    facts: document.getElementById('reframe-facts')?.value || '',
+                    story: document.getElementById('reframe-story')?.value || '',
+                    insideControl: document.getElementById('reframe-inside')?.value || ''
+                }
+            };
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `equanimity-mastery-session-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+        }
+
+        // --- 9. BOOTSTRAP INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderEmotions();
+            updateScriptDraft();
+            renderScenario();
+            renderLogTable();
+        });
+    </script>
+</body>
+</html>
